@@ -1,9 +1,9 @@
 import React from 'react';
-import { Database, Key, Sparkles, BookOpen, Code2, RotateCcw, FolderKanban, Download } from 'lucide-react';
+import { Database, Key, Sparkles, BookOpen, Code2, RotateCcw, FolderKanban, Download, GraduationCap } from 'lucide-react';
 
 interface HeaderProps {
-  activeTab: 'editor' | 'practice';
-  setActiveTab: (tab: 'editor' | 'practice') => void;
+  activeTab: 'lab' | 'editor' | 'practice';
+  setActiveTab: (tab: 'lab' | 'editor' | 'practice') => void;
   hasApi: boolean;
   onOpenApiKeyModal: () => void;
   activeWorkspaceName: string;
@@ -53,15 +53,15 @@ export const Header: React.FC<HeaderProps> = ({
           {/* Navigation Mode Tabs */}
           <div className="flex items-center bg-slate-100/90 p-1 rounded-xl border border-slate-200/80 shrink-0">
             <button
-              onClick={() => setActiveTab('editor')}
+              onClick={() => setActiveTab('lab')}
               className={`flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all ${
-                activeTab === 'editor'
-                  ? 'bg-white text-blue-700 shadow-xs'
+                activeTab === 'lab'
+                  ? 'bg-white text-emerald-700 shadow-xs'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
-              <Code2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-blue-600" />
-              <span>Soạn thảo tự do</span>
+              <GraduationCap className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-600" />
+              <span>Ôn tập Thực hành</span>
             </button>
             <button
               onClick={() => setActiveTab('practice')}
@@ -72,7 +72,20 @@ export const Header: React.FC<HeaderProps> = ({
               }`}
             >
               <BookOpen className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-indigo-600" />
-              <span>Luyện tập &amp; Chấm điểm</span>
+              <span className="hidden sm:inline">Luyện tập ĐSQH</span>
+              <span className="sm:hidden">ĐSQH</span>
+            </button>
+            <button
+              onClick={() => setActiveTab('editor')}
+              className={`flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all ${
+                activeTab === 'editor'
+                  ? 'bg-white text-blue-700 shadow-xs'
+                  : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              <Code2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-blue-600" />
+              <span className="hidden sm:inline">Soạn thảo tự do</span>
+              <span className="sm:hidden">Soạn thảo</span>
             </button>
           </div>
 

@@ -5,6 +5,7 @@ import { DataTablePreview } from './components/DataTablePreview';
 import { ExpressionEditor } from './components/ExpressionEditor';
 import { ResultView } from './components/ResultView';
 import { PracticeMode } from './components/PracticeMode';
+import { LabPracticeHub } from './components/LabPracticeHub';
 import { ApiKeyModal } from './components/ApiKeyModal';
 import { WorkspaceModal } from './components/WorkspaceModal';
 import { TableSchema, QueryResult, PracticeQuestion } from './types';
@@ -24,7 +25,7 @@ import {
 import { hasApiKey, transpileRelationalAlgebra } from './lib/gemini';
 
 export const App: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<'editor' | 'practice'>('practice');
+  const [activeTab, setActiveTab] = useState<'lab' | 'editor' | 'practice'>('lab');
   const [workspaces, setWorkspaces] = useState<Workspace[]>([]);
   const [activeWorkspace, setActiveWorkspace] = useState<Workspace | null>(null);
   const [isWorkspaceModalOpen, setIsWorkspaceModalOpen] = useState<boolean>(false);
@@ -207,7 +208,9 @@ export const App: React.FC = () => {
 
       {/* Main Container */}
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
-        {activeTab === 'editor' ? (
+        {activeTab === 'lab' ? (
+          <LabPracticeHub />
+        ) : activeTab === 'editor' ? (
           <>
             {/* Hàng 1: Nhập dữ liệu Schema & Xem dữ liệu các bảng trong RAM */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
