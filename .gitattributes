@@ -1,0 +1,8 @@
+* text=auto
+
+# Bat buoc file Windows batch luon dung chuan CRLF (ke ca khi clone hoac Download ZIP tren GitHub)
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# File shell script Linux/macOS luon dung chuan LF
+*.sh text eol=lf
