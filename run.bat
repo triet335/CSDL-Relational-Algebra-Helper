@@ -1,6 +1,6 @@
 @echo off
 setlocal EnableExtensions
-title CSDL Relational Algebra & SQL Practice Helper
+title CSDL Relational Algebra ^& SQL Practice Helper
 
 REM Chuyen ve dung thu muc chua file .bat nay (ke ca khac o dia C:/D:)
 cd /d "%~dp0"
@@ -15,7 +15,7 @@ REM 1. Kiem tra Node.js
 where node >nul 2>nul
 if errorlevel 1 (
     echo [LOI] May cua ban chua cai dat Node.js!
-    echo Vui long tai va cai Node.js (ban LTS) tai: https://nodejs.org
+    echo Vui long tai va cai Node.js (ban LTS^) tai: https://nodejs.org
     echo Sau khi cai xong, hay khoi dong lai may hoac mo lai file nay.
     echo.
     pause
@@ -26,7 +26,7 @@ REM 2. Kiem tra npm
 where npm >nul 2>nul
 if errorlevel 1 (
     echo [LOI] Khong tim thay lenh npm trong PATH!
-    echo Vui long cai lai Node.js (ban LTS) tai: https://nodejs.org
+    echo Vui long cai lai Node.js (ban LTS^) tai: https://nodejs.org
     echo.
     pause
     exit /b 1
@@ -48,8 +48,8 @@ if not exist "node_modules\@esbuild\win32-x64" (
 )
 
 if "%NEED_INSTALL%"=="1" (
-    echo [THONG BAO] Dang cai dat / dong bo thu vien cho Windows (npm install)...
-    echo Vui long doi trong giay lat (lan dau mat khoang 30-60 giay)...
+    echo [THONG BAO] Dang cai dat / dong bo thu vien cho Windows (npm install^)...
+    echo Vui long doi trong giay lat (lan dau mat khoang 30-60 giay^)...
     echo.
     call npm install
     if errorlevel 1 (
